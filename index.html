@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Little Memories ♡</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f3ed;--paper:#fffdfa;--pink:#c98991;--rose:#ad747d;--brown:#765c54;--muted:#a18c83;--line:#eadfd8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--brown);font-family:'DM Sans',sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+h1,h2,h3,.brand{font-family:'Playfair Display',serif;font-weight:500}
+.topbar{height:70px;display:flex;align-items:center;gap:15px;padding:0 22px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.icon-btn{border:0;background:none;color:var(--brown);font-size:25px;padding:8px}
+.brand{font-size:22px}.spacer{flex:1}
+.page{max-width:1050px;margin:auto;padding:32px 22px 65px}
+.hero{background:linear-gradient(135deg,#f0dfd9,#f9eee7);border-radius:22px;padding:34px;margin-bottom:28px}
+.hero small{letter-spacing:2px;font-size:10px;color:var(--rose)}
+.hero h1{font-size:clamp(30px,5vw,46px);margin:12px 0}
+.hero p{line-height:1.7;color:#927970;max-width:600px}
+.section-title{font-size:29px;margin:0 0 8px}
+.subtitle,.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:20px;margin-bottom:18px}
+.form-card{max-width:650px}
+.field{display:grid;gap:7px;margin:13px 0}
+.field label{font-size:13px;font-weight:600}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:white;color:var(--brown)}
+.field textarea{min-height:90px;resize:vertical}
+.btn{border:0;border-radius:10px;padding:11px 17px;background:var(--rose);color:white;font-weight:600}
+.btn.light{background:#f1e5df;color:var(--brown)}
+.btn.small{font-size:12px;padding:7px 11px}
+.overlay{position:fixed;inset:0;background:#35282266;z-index:10;opacity:0;visibility:hidden;transition:.25s}
+.overlay.show{opacity:1;visibility:visible}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:min(310px,85vw);z-index:11;background:var(--paper);padding:24px;transform:translateX(-105%);transition:.28s;box-shadow:15px 0 45px #392b2518;overflow:auto}
+.sidebar.open{transform:translateX(0)}
+.side-photo{width:100%;height:175px;object-fit:cover;border-radius:14px;background:#eee3dc;margin:18px 0 12px}
+.side-link{display:flex;gap:13px;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:15px 12px;border-radius:11px;color:var(--brown);margin:5px 0}
+.side-link.active,.side-link:hover{background:#f5eae5;color:var(--rose)}
+.hidden{display:none!important}
+.big-heart{position:relative;border:0;background:none;width:160px;height:145px;font-size:125px;line-height:1;color:#ead9dc;display:block;margin:auto;transition:transform .15s}
+.big-heart:active{transform:scale(.9)}
+.heart-fill{position:absolute;inset:0;color:#c87989;clip-path:inset(var(--empty,100%) 0 0 0);transition:clip-path .25s}
+.percent{font-family:'Playfair Display',serif;font-size:32px;color:var(--rose)}
+.heart-wrap{text-align:center;padding:15px}
+.progress{height:8px;background:#eee5e1;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress span{display:block;height:100%;background:var(--pink)}
+.tag{display:inline-block;border-radius:20px;padding:5px 10px;background:#f2e8e2;font-size:11px;margin:3px}
+.high{background:#f5dede;color:#a54e5b}.medium{background:#f5ebd6;color:#96733e}.low{background:#e5eee4;color:#658365}
+.photo{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-bottom:8px}
+.note{background:#fffaf4;border:1px solid var(--line);padding:22px;border-radius:14px}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-box{width:min(420px,100%);background:var(--paper);padding:32px;border-radius:20px}
+.login-box h1{text-align:center;font-size:30px}.login-box p{text-align:center;color:var(--muted);font-size:13px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#765c54;color:white;padding:12px 18px;border-radius:30px;z-index:30;font-size:13px}
+@media(max-width:600px){.topbar{padding:0 12px}.brand{font-size:19px}.page{padding:20px 14px 45px}.hero{padding:24px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="login" class="login">
+ <div class="login-box">
+  <h1>Our Little Memories ♡</h1>
+  <p>Un pequeño lugar para nuestra historia.</p>
+  <form id="loginForm">
+   <div class="field"><label>Correo electrónico</label><input id="email" type="email" required></div>
+   <div class="field"><label>Contraseña</label><input id="password" type="password" required></div>
+   <button class="btn" style="width:100%">Entrar a nuestro espacio ♡</button>
+  </form>
+  <p id="loginError"></p>
+ </div>
+</div>
+
+<div id="app" class="hidden">
+ <header class="topbar">
+  <button class="icon-btn" id="openMenu" aria-label="Abrir menú">☰</button>
+  <div class="brand">Our Little Memories ♡</div>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="logout" aria-label="Cerrar sesión">↪</button>
+ </header>
+
+ <div class="overlay" id="overlay"></div>
+ <aside class="sidebar" id="sidebar">
+  <button class="icon-btn" id="closeMenu">✕</button>
+  <div class="brand">Our Little Memories ♡</div>
+  <img id="sidebarPhoto" class="side-photo hidden" alt="Nuestra fotografía">
+  <label class="btn light small" style="display:block;text-align:center">
+   Agregar nuestra fotografía
+   <input id="sidebarUpload" type="file" accept="image/*" hidden>
+  </label>
+  <nav style="margin-top:20px">
+   <button class="side-link active" data-section="recuerdos">♡ Recuerdos</button>
+   <button class="side-link" data-section="lugares">⌖ Lugares por visitar</button>
+   <button class="side-link" data-section="mensajes">✉ Mensajitos</button>
+  </nav>
+  <p class="muted" style="margin-top:35px">Nuestro pequeño mundo ♡</p>
+ </aside>
+
+ <main class="page">
+  <section id="recuerdos" class="section">
+   <div class="hero">
+    <small>NUESTRO PEQUEÑO MUNDO</small>
+    <h1>Cada momento cuenta. ♡</h1>
+    <p>Un espacio para guardar nuestras experiencias, fotografías y todo aquello que queremos recordar.</p>
+   </div>
+   <h2 class="section-title">Nuestros recuerdos</h2>
+   <p class="subtitle">Cada fotografía guarda una historia.</p>
+   <div class="card form-card">
+    <h3>Agregar un recuerdo ♡</h3>
+    <form id="memoryForm">
+     <div class="field"><label>Título</label><input id="memoryTitle" required placeholder="Nuestra primera salida..."></div>
+     <div class="field"><label>Fecha</label><input id="memoryDate" type="date" required></div>
+     <div class="field"><label>Descripción</label><textarea id="memoryDescription" placeholder="¿Qué lo hizo especial?"></textarea></div>
+     <div class="field"><label>Fotografías</label><input id="memoryFiles" type="file" accept="image/*" multiple></div>
+     <div class="heart-wrap">
+      <div class="muted">¿Cuánto nos gustó este recuerdo?</div>
+      <button type="button" class="big-heart" id="heartButton" aria-label="Aumentar satisfacción">
+       ♥<span class="heart-fill" id="heartFill">♥</span>
+      </button>
+      <div class="percent" id="heartPercent">0%</div>
+      <p class="muted">Cada pulsación llena un poquito más el corazón.</p>
+      <button type="button" class="btn light small" id="heartReset">Reiniciar</button>
+     </div>
+     <button class="btn" style="width:100%">Guardar recuerdo</button>
+    </form>
+   </div>
+   <div id="memoryList" class="grid"></div>
+  </section>
+
+  <section id="lugares" class="section hidden">
+   <div class="hero"><small>NUEVAS AVENTURAS</small><h1>Tenemos lugares por descubrir.</h1><p>Todos esos sitios a los que queremos ir juntos.</p></div>
+   <h2 class="section-title">Nuestra lista</h2>
+   <p class="subtitle">Los planes que todavía nos esperan.</p>
+   <div class="card form-card">
+    <h3>Agregar un lugar</h3>
+    <form id="placeForm">
+     <div class="field"><label>Nombre del lugar</label><input id="placeName" required placeholder="¿A dónde queremos ir?"></div>
+     <div class="field"><label>Descripción</label><textarea id="placeDescription"></textarea></div>
+     <div class="field"><label>Dirección o ubicación</label><input id="placeAddress"></div>
+     <div class="field"><label>Fotografía</label><input id="placeImage" type="file" accept="image/*"></div>
+     <div class="field"><label>Prioridad</label><select id="placePriority"><option value="low">Baja</option><option value="medium" selected>Media</option><option value="high">Alta</option></select></div>
+     <div class="field"><label>Nivel de ansias: <strong id="eagernessValue">50%</strong></label><input id="eagerness" type="range" min="0" max="100" value="50"></div>
+     <button class="btn" style="width:100%">Agregar a nuestra lista</button>
+    </form>
+   </div>
+   <div id="placeList" class="grid"></div>
+  </section>
+
+  <section id="mensajes" class="section hidden">
+   <div class="hero"><small>PEQUEÑAS PALABRAS</small><h1>Un mensajito para ti. ♡</h1><p>Palabras que queremos guardar, incluso cuando no estamos juntos.</p></div>
+   <h2 class="section-title">Nuestro buzón</h2>
+   <p class="subtitle">Notas, cartitas y pequeñas sorpresas.</p>
+   <div class="card form-card">
+    <h3>Dejar un mensajito</h3>
+    <form id="messageForm">
+     <div class="field"><label>Título (opcional)</label><input id="messageTitle" placeholder="Para ti..."></div>
+     <div class="field"><label>Tipo de mensaje</label><select id="messageType"><option value="note">Nota</option><option value="letter">Cartita</option><option value="surprise">Sorpresa</option></select></div>
+     <div class="field"><label>Mensaje</label><textarea id="messageContent" required placeholder="Quiero decirte algo..."></textarea></div>
+     <button class="btn" style="width:100%">Guardar mensajito ♡</button>
+    </form>
+   </div>
+   <div id="messageList" class="grid"></div>
+  </section>
+ </main>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const SUPABASE_URL="https://xfoaabagljfjxcpkeq.supabase.co";
+const SUPABASE_KEY="sb_publishable_zGzKedmO8kRxMNCzyyfH1Q_32WjH2rX";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const BUCKET="our-memories";
+let satisfaction=0;
+const $=id=>document.getElementById(id);
+const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function toast(t){const el=$("toast");el.textContent=t;el.classList.remove("hidden");setTimeout(()=>el.classList.add("hidden"),2800)}
+function openMenu(){$("sidebar").classList.add("open");$("overlay").classList.add("show")}
+function closeMenu(){$("sidebar").classList.remove("open");$("overlay").classList.remove("show")}
+$("openMenu").onclick=openMenu;$("closeMenu").onclick=closeMenu;$("overlay").onclick=closeMenu;
+
+document.querySelectorAll(".side-link").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".section").forEach(s=>s.classList.add("hidden"));
+ $(b.dataset.section).classList.remove("hidden");
+ document.querySelectorAll(".side-link").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");closeMenu();
+ if(b.dataset.section==="recuerdos")loadMemories();
+ if(b.dataset.section==="lugares")loadPlaces();
+ if(b.dataset.section==="mensajes")loadMessages();
+});
+
+function updateHeart(){
+ $("heartPercent").textContent=satisfaction+"%";
+ $("heartFill").style.clipPath=`inset(${100-satisfaction}% 0 0 0)`;
+}
+$("heartButton").onclick=()=>{satisfaction=Math.min(100,satisfaction+5);updateHeart()};
+$("heartReset").onclick=()=>{satisfaction=0;updateHeart()};
+$("eagerness").oninput=e=>$("eagernessValue").textContent=e.target.value+"%";
+
+async function uploadFile(file){
+ if(!file)return null;
+ if(!file.type.startsWith("image/"))throw Error("Selecciona una imagen válida.");
+ if(file.size>10*1024*1024)throw Error("La imagen supera los 10 MB.");
+ const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"");
+ const path=`${crypto.randomUUID()}.${ext}`;
+ const {error}=await db.storage.from(BUCKET).upload(path,file);
+ if(error)throw error;
+ return path;
+}
+async function photoUrl(path){
+ if(!path)return "";
+ const {data,error}=await db.storage.from(BUCKET).createSignedUrl(path,3600);
+ return error?"":data.signedUrl;
+}
+async function loadMemories(){
+ const {data,error}=await db.from("memories").select("*").order("memory_date",{ascending:false});
+ if(error){toast(error.message);return}
+ const list=$("memoryList");list.innerHTML="";
+ for(const m of data){
+  const {data:photos}=await db.from("photos").select("*").eq("memory_id",m.id);
+  const card=document.createElement("article");card.className="card";
+  let images="";
+  for(const p of photos||[]){const url=await photoUrl(p.storage_path);if(url)images+=`<img class="photo" src="${url}" alt="Fotografía del recuerdo">`}
+  card.innerHTML=`${images}<h3>${safe(m.title)}</h3><p class="muted">${safe(m.memory_date)}</p><p>${safe(m.description)}</p><div class="heart-wrap"><div style="font-size:70px;color:#c87989">♥</div><div class="percent">${m.satisfaction}%</div></div><button class="btn light small delete">Eliminar</button>`;
+  card.querySelector(".delete").onclick=async()=>{if(confirm("¿Eliminar este recuerdo?")){const {error}=await db.from("memories").delete().eq("id",m.id);if(error)toast(error.message);else loadMemories()}};
+  list.appendChild(card);
+ }
+}
+$("memoryForm").onsubmit=async e=>{
+ e.preventDefault();
+ try{
+  const {data,error}=await db.from("memories").insert({title:$("memoryTitle").value,memory_date:$("memoryDate").value,description:$("memoryDescription").value,satisfaction}).select().single();
+  if(error)throw error;
+  for(const file of [...$("memoryFiles").files]){
+   const path=await uploadFile(file);
+   const {error:photoError}=await db.from("photos").insert({memory_id:data.id,storage_path:path});
+   if(photoError)throw photoError;
+  }
+  e.target.reset();satisfaction=0;updateHeart();toast("Recuerdo guardado ♡");loadMemories();
+ }catch(err){toast(err.message)}
+};
+
+async function loadPlaces(){
+ const {data,error}=await db.from("places").select("*").order("created_at",{ascending:false});
+ if(error){toast(error.message);return}
+ const list=$("placeList");list.innerHTML="";
+ for(const p of data){
+  const url=await photoUrl(p.image_path);
+  const card=document.createElement("article");card.className="card";
+  card.innerHTML=`${url?`<img class="photo" src="${url}" alt="">`:""}<h3>${safe(p.name)}</h3><p>${safe(p.description)}</p><p class="muted">${safe(p.address)}</p><span class="tag ${p.priority}">Prioridad: ${p.priority==="high"?"Alta":p.priority==="medium"?"Media":"Baja"}</span><p class="muted">Nivel de ansias: ${p.eagerness}%</p><div class="progress"><span style="width:${p.eagerness}%"></span></div><span class="tag">${p.status==="visited"?"Visitado":"Pendiente"}</span><div style="margin-top:14px;display:flex;gap:7px"><button class="btn light small visit">${p.status==="visited"?"Marcar pendiente":"Marcar visitado"}</button><button class="btn light small delete">Eliminar</button></div>`;
+  card.querySelector(".visit").onclick=async()=>{const status=p.status==="visited"?"pending":"visited";const {error}=await db.from("places").update({status,visited_date:status==="visited"?new Date().toISOString().slice(0,10):null}).eq("id",p.id);if(error)toast(error.message);else loadPlaces()};
+  card.querySelector(".delete").onclick=async()=>{if(confirm("¿Eliminar este lugar?")){const {error}=await db.from("places").delete().eq("id",p.id);if(error)toast(error.message);else loadPlaces()}};
+  list.appendChild(card);
+ }
+}
+$("placeForm").onsubmit=async e=>{
+ e.preventDefault();
+ try{
+  const path=await uploadFile($("placeImage").files[0]);
+  const {error}=await db.from("places").insert({name:$("placeName").value,description:$("placeDescription").value,address:$("placeAddress").value,image_path:path,priority:$("placePriority").value,eagerness:Number($("eagerness").value)});
+  if(error)throw error;
+  e.target.reset();$("eagernessValue").textContent="50%";toast("Lugar agregado ♡");loadPlaces();
+ }catch(err){toast(err.message)}
+};
+
+async function loadMessages(){
+ const {data,error}=await db.from("messages").select("*").order("created_at",{ascending:false});
+ if(error){toast(error.message);return}
+ const list=$("messageList");list.innerHTML="";
+ for(const m of data){
+  const card=document.createElement("article");card.className="note";
+  const hidden=m.message_type==="surprise"&&!m.is_opened;
+  card.innerHTML=`<div class="muted">${m.message_type==="letter"?"♡ Cartita":m.message_type==="surprise"?"✉ Sorpresa":"♡ Nota"}</div><h3>${safe(m.title||"Un mensajito para ti")}</h3>${hidden?'<button class="btn reveal">Abrir sorpresa ♡</button>':`<p style="white-space:pre-wrap">${safe(m.content)}</p>`}<div style="display:flex;gap:8px;margin-top:15px"><button class="btn light small favorite">${m.is_favorite?"♥ Favorito":"♡ Favorito"}</button><button class="btn light small delete">Eliminar</button></div>`;
+  if(hidden)card.querySelector(".reveal").onclick=async()=>{const {error}=await db.from("messages").update({is_opened:true}).eq("id",m.id);if(error)toast(error.message);else loadMessages()};
+  card.querySelector(".favorite").onclick=async()=>{const {error}=await db.from("messages").update({is_favorite:!m.is_favorite}).eq("id",m.id);if(error)toast(error.message);else loadMessages()};
+  card.querySelector(".delete").onclick=async()=>{if(confirm("¿Eliminar este mensajito?")){const {error}=await db.from("messages").delete().eq("id",m.id);if(error)toast(error.message);else loadMessages()}};
+  list.appendChild(card);
+ }
+}
+$("messageForm").onsubmit=async e=>{
+ e.preventDefault();
+ const {error}=await db.from("messages").insert({title:$("messageTitle").value,content:$("messageContent").value,message_type:$("messageType").value});
+ if(error){toast(error.message);return}
+ e.target.reset();toast("Mensajito guardado ♡");loadMessages();
+};
+
+async function loadSidebarPhoto(){
+ const {data,error}=await db.from("settings").select("sidebar_photo_path").eq("id","main").maybeSingle();
+ if(error||!data?.sidebar_photo_path)return;
+ const url=await photoUrl(data.sidebar_photo_path);
+ if(url){$("sidebarPhoto").src=url;$("sidebarPhoto").classList.remove("hidden")}
+}
+$("sidebarUpload").onchange=async e=>{
+ try{
+  const path=await uploadFile(e.target.files[0]);if(!path)return;
+  const {error}=await db.from("settings").upsert({id:"main",sidebar_photo_path:path});
+  if(error)throw error;
+  await loadSidebarPhoto();toast("Fotografía actualizada ♡");
+ }catch(err){toast(err.message)}
+};
+
+async function showApp(){
+ $("login").classList.add("hidden");$("app").classList.remove("hidden");
+ await loadSidebarPhoto();await loadMemories();
+}
+$("loginForm").onsubmit=async e=>{
+ e.preventDefault();$("loginError").textContent="Comprobando acceso...";
+ const {error}=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value});
+ if(error){$("loginError").textContent="No se pudo iniciar sesión. Comprueba tus datos.";return}
+ await showApp();
+};
+$("logout").onclick=async()=>{await db.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden")};
+
+async function init(){
+ const {data}=await db.auth.getSession();
+ if(data.session)await showApp();
+}
+init();
+</script>
+</body>
+</html>
