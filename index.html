@@ -3,323 +3,1248 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Our Little Memories ♡</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Memories</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#f8f3ed;--paper:#fffdfa;--pink:#c98991;--rose:#ad747d;--brown:#765c54;--muted:#a18c83;--line:#eadfd8}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--brown);font-family:'DM Sans',sans-serif}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-h1,h2,h3,.brand{font-family:'Playfair Display',serif;font-weight:500}
-.topbar{height:70px;display:flex;align-items:center;gap:15px;padding:0 22px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.icon-btn{border:0;background:none;color:var(--brown);font-size:25px;padding:8px}
-.brand{font-size:22px}.spacer{flex:1}
-.page{max-width:1050px;margin:auto;padding:32px 22px 65px}
-.hero{background:linear-gradient(135deg,#f0dfd9,#f9eee7);border-radius:22px;padding:34px;margin-bottom:28px}
-.hero small{letter-spacing:2px;font-size:10px;color:var(--rose)}
-.hero h1{font-size:clamp(30px,5vw,46px);margin:12px 0}
-.hero p{line-height:1.7;color:#927970;max-width:600px}
-.section-title{font-size:29px;margin:0 0 8px}
-.subtitle,.muted{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:20px;margin-bottom:18px}
-.form-card{max-width:650px}
-.field{display:grid;gap:7px;margin:13px 0}
-.field label{font-size:13px;font-weight:600}
-.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:white;color:var(--brown)}
-.field textarea{min-height:90px;resize:vertical}
-.btn{border:0;border-radius:10px;padding:11px 17px;background:var(--rose);color:white;font-weight:600}
-.btn.light{background:#f1e5df;color:var(--brown)}
-.btn.small{font-size:12px;padding:7px 11px}
-.overlay{position:fixed;inset:0;background:#35282266;z-index:10;opacity:0;visibility:hidden;transition:.25s}
-.overlay.show{opacity:1;visibility:visible}
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:min(310px,85vw);z-index:11;background:var(--paper);padding:24px;transform:translateX(-105%);transition:.28s;box-shadow:15px 0 45px #392b2518;overflow:auto}
-.sidebar.open{transform:translateX(0)}
-.side-photo{width:100%;height:175px;object-fit:cover;border-radius:14px;background:#eee3dc;margin:18px 0 12px}
-.side-link{display:flex;gap:13px;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:15px 12px;border-radius:11px;color:var(--brown);margin:5px 0}
-.side-link.active,.side-link:hover{background:#f5eae5;color:var(--rose)}
-.hidden{display:none!important}
-.big-heart{position:relative;border:0;background:none;width:160px;height:145px;font-size:125px;line-height:1;color:#ead9dc;display:block;margin:auto;transition:transform .15s}
-.big-heart:active{transform:scale(.9)}
-.heart-fill{position:absolute;inset:0;color:#c87989;clip-path:inset(var(--empty,100%) 0 0 0);transition:clip-path .25s}
-.percent{font-family:'Playfair Display',serif;font-size:32px;color:var(--rose)}
-.heart-wrap{text-align:center;padding:15px}
-.progress{height:8px;background:#eee5e1;border-radius:20px;overflow:hidden;margin:10px 0}
-.progress span{display:block;height:100%;background:var(--pink)}
-.tag{display:inline-block;border-radius:20px;padding:5px 10px;background:#f2e8e2;font-size:11px;margin:3px}
-.high{background:#f5dede;color:#a54e5b}.medium{background:#f5ebd6;color:#96733e}.low{background:#e5eee4;color:#658365}
-.photo{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-bottom:8px}
-.note{background:#fffaf4;border:1px solid var(--line);padding:22px;border-radius:14px}
-.login{min-height:100vh;display:grid;place-items:center;padding:20px}
-.login-box{width:min(420px,100%);background:var(--paper);padding:32px;border-radius:20px}
-.login-box h1{text-align:center;font-size:30px}.login-box p{text-align:center;color:var(--muted);font-size:13px}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#765c54;color:white;padding:12px 18px;border-radius:30px;z-index:30;font-size:13px}
-@media(max-width:600px){.topbar{padding:0 12px}.brand{font-size:19px}.page{padding:20px 14px 45px}.hero{padding:24px}.grid{grid-template-columns:1fr}}
+:root {
+  --cream:#faf7f2;
+  --paper:#fffdfa;
+  --pink:#e9c6c8;
+  --rose:#bd858c;
+  --dark:#493c3b;
+  --muted:#948582;
+  --line:#eee5df;
+  --shadow:0 12px 35px rgba(70,45,40,.08);
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--dark);
+  font-family:'DM Sans',sans-serif;
+}
+
+button,input,textarea,select { font:inherit; }
+button { cursor:pointer; }
+
+.hidden { display:none!important; }
+
+h1,h2,h3,.brand {
+  font-family:'Playfair Display',serif;
+}
+
+#login {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+}
+
+.login-card {
+  background:var(--paper);
+  padding:42px 30px;
+  border-radius:22px;
+  box-shadow:var(--shadow);
+  width:min(100%,420px);
+  text-align:center;
+}
+
+.login-card h1 {
+  font-size:34px;
+  margin:0 0 8px;
+}
+
+.subtitle {
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:30px;
+}
+
+.field {
+  width:100%;
+  padding:14px 15px;
+  border:1px solid var(--line);
+  background:white;
+  border-radius:10px;
+  margin-bottom:12px;
+  outline:none;
+}
+
+.field:focus {
+  border-color:var(--rose);
+}
+
+.primary {
+  background:var(--rose);
+  color:white;
+  border:0;
+  padding:13px 20px;
+  border-radius:10px;
+  font-weight:600;
+}
+
+.primary:hover { opacity:.88; }
+
+.full { width:100%; }
+
+.error {
+  color:#a04450;
+  background:#f9e9e9;
+  padding:12px;
+  border-radius:9px;
+  font-size:13px;
+  margin-top:12px;
+  text-align:left;
+  overflow-wrap:anywhere;
+}
+
+.success {
+  color:#47765b;
+  background:#eaf4ed;
+  padding:12px;
+  border-radius:9px;
+  font-size:13px;
+  margin-top:12px;
+}
+
+#app { min-height:100vh; }
+
+.topbar {
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 25px;
+  background:rgba(255,253,250,.9);
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+
+.brand {
+  font-size:23px;
+  font-weight:600;
+}
+
+.menu-btn {
+  background:none;
+  border:0;
+  font-size:25px;
+  color:var(--dark);
+}
+
+.sidebar {
+  position:fixed;
+  top:0;
+  left:0;
+  width:min(310px,85vw);
+  height:100vh;
+  background:var(--paper);
+  z-index:20;
+  padding:25px;
+  transform:translateX(-105%);
+  transition:transform .3s ease;
+  box-shadow:var(--shadow);
+}
+
+.sidebar.open { transform:translateX(0); }
+
+.overlay {
+  position:fixed;
+  inset:0;
+  background:rgba(30,20,20,.35);
+  z-index:15;
+}
+
+.side-photo {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  border-radius:14px;
+  background:#f1e8e2;
+  margin:18px 0;
+}
+
+.side-link {
+  display:block;
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:10px;
+  background:transparent;
+  color:var(--dark);
+  text-align:left;
+  margin-bottom:7px;
+}
+
+.side-link:hover,.side-link.active {
+  background:#f6e9e8;
+}
+
+.logout {
+  margin-top:25px;
+  color:#a04450;
+}
+
+main {
+  max-width:1000px;
+  margin:auto;
+  padding:45px 22px 80px;
+}
+
+.page-title {
+  font-size:36px;
+  margin:0 0 8px;
+}
+
+.page-description {
+  color:var(--muted);
+  margin:0 0 30px;
+  line-height:1.6;
+}
+
+.panel {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:23px;
+  margin-bottom:25px;
+  box-shadow:0 5px 20px rgba(70,45,40,.035);
+}
+
+.panel h3 { margin-top:0; }
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;
+}
+
+.card {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:15px;
+  overflow:hidden;
+}
+
+.card img {
+  width:100%;
+  height:210px;
+  object-fit:cover;
+  background:#eee5df;
+}
+
+.card-body { padding:17px; }
+
+.card h3 { margin:0 0 8px; }
+
+.card p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.5;
+  white-space:pre-wrap;
+}
+
+.small {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+
+.secondary {
+  border:1px solid var(--line);
+  background:white;
+  color:var(--dark);
+  border-radius:8px;
+  padding:9px 12px;
+}
+
+.danger { color:#a04450; }
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.form-grid .wide { grid-column:1/-1; }
+
+textarea.field { min-height:100px; resize:vertical; }
+
+.heart-wrap {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-top:18px;
+}
+
+.heart {
+  font-size:52px;
+  color:#e6c4c7;
+  line-height:1;
+  background:none;
+  border:0;
+  padding:0;
+}
+
+.heart.filled { color:#c97885; }
+
+.progress {
+  height:8px;
+  background:#f0e7e4;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:8px;
+}
+
+.progress > div {
+  height:100%;
+  background:var(--rose);
+  transition:width .2s;
+}
+
+.envelope {
+  background:#f8efed;
+  border-radius:14px;
+  padding:20px;
+  text-align:center;
+}
+
+.envelope button {
+  border:0;
+  background:none;
+  color:var(--rose);
+  font-size:38px;
+}
+
+.empty {
+  padding:35px 15px;
+  text-align:center;
+  color:var(--muted);
+}
+
+#notice {
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--dark);
+  color:white;
+  padding:12px 18px;
+  border-radius:10px;
+  z-index:50;
+  font-size:13px;
+  max-width:90vw;
+  text-align:center;
+}
+
+@media(max-width:600px) {
+  .topbar { padding:0 17px; }
+  .brand { font-size:20px; }
+  main { padding:30px 16px 60px; }
+  .page-title { font-size:30px; }
+  .form-grid { grid-template-columns:1fr; }
+  .form-grid .wide { grid-column:auto; }
+}
 </style>
 </head>
+
 <body>
 
-<div id="login" class="login">
- <div class="login-box">
-  <h1>Our Little Memories ♡</h1>
-  <p>Un pequeño lugar para nuestra historia.</p>
-  <form id="loginForm">
-   <div class="field"><label>Correo electrónico</label><input id="email" type="email" required></div>
-   <div class="field"><label>Contraseña</label><input id="password" type="password" required></div>
-   <button class="btn" style="width:100%">Entrar a nuestro espacio ♡</button>
-  </form>
-  <p id="loginError"></p>
- </div>
-</div>
+<section id="login">
+  <div class="login-card">
+    <h1>Our Little Memories</h1>
+    <p class="subtitle">Un pequeño lugar para nuestros recuerdos.</p>
 
-<div id="app" class="hidden">
- <header class="topbar">
-  <button class="icon-btn" id="openMenu" aria-label="Abrir menú">☰</button>
-  <div class="brand">Our Little Memories ♡</div>
-  <div class="spacer"></div>
-  <button class="icon-btn" id="logout" aria-label="Cerrar sesión">↪</button>
- </header>
+    <form id="loginForm">
+      <input id="email" class="field" type="email"
+        placeholder="Correo electrónico" autocomplete="username" required>
 
- <div class="overlay" id="overlay"></div>
- <aside class="sidebar" id="sidebar">
-  <button class="icon-btn" id="closeMenu">✕</button>
-  <div class="brand">Our Little Memories ♡</div>
-  <img id="sidebarPhoto" class="side-photo hidden" alt="Nuestra fotografía">
-  <label class="btn light small" style="display:block;text-align:center">
-   Agregar nuestra fotografía
-   <input id="sidebarUpload" type="file" accept="image/*" hidden>
-  </label>
-  <nav style="margin-top:20px">
-   <button class="side-link active" data-section="recuerdos">♡ Recuerdos</button>
-   <button class="side-link" data-section="lugares">⌖ Lugares por visitar</button>
-   <button class="side-link" data-section="mensajes">✉ Mensajitos</button>
-  </nav>
-  <p class="muted" style="margin-top:35px">Nuestro pequeño mundo ♡</p>
- </aside>
+      <input id="password" class="field" type="password"
+        placeholder="Contraseña" autocomplete="current-password" required>
 
- <main class="page">
-  <section id="recuerdos" class="section">
-   <div class="hero">
-    <small>NUESTRO PEQUEÑO MUNDO</small>
-    <h1>Cada momento cuenta. ♡</h1>
-    <p>Un espacio para guardar nuestras experiencias, fotografías y todo aquello que queremos recordar.</p>
-   </div>
-   <h2 class="section-title">Nuestros recuerdos</h2>
-   <p class="subtitle">Cada fotografía guarda una historia.</p>
-   <div class="card form-card">
-    <h3>Agregar un recuerdo ♡</h3>
-    <form id="memoryForm">
-     <div class="field"><label>Título</label><input id="memoryTitle" required placeholder="Nuestra primera salida..."></div>
-     <div class="field"><label>Fecha</label><input id="memoryDate" type="date" required></div>
-     <div class="field"><label>Descripción</label><textarea id="memoryDescription" placeholder="¿Qué lo hizo especial?"></textarea></div>
-     <div class="field"><label>Fotografías</label><input id="memoryFiles" type="file" accept="image/*" multiple></div>
-     <div class="heart-wrap">
-      <div class="muted">¿Cuánto nos gustó este recuerdo?</div>
-      <button type="button" class="big-heart" id="heartButton" aria-label="Aumentar satisfacción">
-       ♥<span class="heart-fill" id="heartFill">♥</span>
+      <button id="loginButton" class="primary full" type="submit">
+        Entrar
       </button>
-      <div class="percent" id="heartPercent">0%</div>
-      <p class="muted">Cada pulsación llena un poquito más el corazón.</p>
-      <button type="button" class="btn light small" id="heartReset">Reiniciar</button>
-     </div>
-     <button class="btn" style="width:100%">Guardar recuerdo</button>
     </form>
-   </div>
-   <div id="memoryList" class="grid"></div>
+
+    <div id="loginError" class="error hidden"></div>
+  </div>
+</section>
+
+<section id="app" class="hidden">
+
+<header class="topbar">
+  <button class="menu-btn" id="openMenu" aria-label="Abrir menú">☰</button>
+  <div class="brand">Our Little Memories</div>
+  <div style="width:30px"></div>
+</header>
+
+<div id="overlay" class="overlay hidden"></div>
+
+<aside id="sidebar" class="sidebar">
+  <h2>Our Little Memories</h2>
+  <p class="small">Nuestro pequeño rincón.</p>
+
+  <img id="sidebarPhoto" class="side-photo hidden" alt="Nuestra fotografía">
+
+  <input type="file" id="sidebarPhotoInput" accept="image/*" class="field">
+
+  <button class="side-link active" data-page="memories">♡ Recuerdos</button>
+  <button class="side-link" data-page="places">⌖ Lugares por visitar</button>
+  <button class="side-link" data-page="messages">✉ Mensajitos</button>
+
+  <button id="logoutButton" class="side-link logout">Cerrar sesión</button>
+</aside>
+
+<main>
+  <section id="memoriesPage">
+    <h1 class="page-title">Nuestros recuerdos</h1>
+    <p class="page-description">Pequeños momentos que merecen quedarse para siempre.</p>
+
+    <div class="panel">
+      <h3>Guardar un recuerdo</h3>
+      <form id="memoryForm">
+        <div class="form-grid">
+          <input id="memoryTitle" class="field" placeholder="Título del recuerdo" required>
+          <input id="memoryDate" class="field" type="date" required>
+          <textarea id="memoryDescription" class="field wide" placeholder="Cuéntame un poquito sobre este momento..."></textarea>
+          <input id="memoryPhotos" class="field wide" type="file" accept="image/*" multiple>
+        </div>
+        <button class="primary" type="submit">Guardar recuerdo</button>
+      </form>
+    </div>
+
+    <div id="memoriesList" class="grid"></div>
   </section>
 
-  <section id="lugares" class="section hidden">
-   <div class="hero"><small>NUEVAS AVENTURAS</small><h1>Tenemos lugares por descubrir.</h1><p>Todos esos sitios a los que queremos ir juntos.</p></div>
-   <h2 class="section-title">Nuestra lista</h2>
-   <p class="subtitle">Los planes que todavía nos esperan.</p>
-   <div class="card form-card">
-    <h3>Agregar un lugar</h3>
-    <form id="placeForm">
-     <div class="field"><label>Nombre del lugar</label><input id="placeName" required placeholder="¿A dónde queremos ir?"></div>
-     <div class="field"><label>Descripción</label><textarea id="placeDescription"></textarea></div>
-     <div class="field"><label>Dirección o ubicación</label><input id="placeAddress"></div>
-     <div class="field"><label>Fotografía</label><input id="placeImage" type="file" accept="image/*"></div>
-     <div class="field"><label>Prioridad</label><select id="placePriority"><option value="low">Baja</option><option value="medium" selected>Media</option><option value="high">Alta</option></select></div>
-     <div class="field"><label>Nivel de ansias: <strong id="eagernessValue">50%</strong></label><input id="eagerness" type="range" min="0" max="100" value="50"></div>
-     <button class="btn" style="width:100%">Agregar a nuestra lista</button>
-    </form>
-   </div>
-   <div id="placeList" class="grid"></div>
+  <section id="placesPage" class="hidden">
+    <h1 class="page-title">Lugares por visitar</h1>
+    <p class="page-description">Todos esos sitios que algún día conoceremos juntos.</p>
+
+    <div class="panel">
+      <h3>Agregar un lugar</h3>
+      <form id="placeForm">
+        <div class="form-grid">
+          <input id="placeName" class="field" placeholder="Nombre del lugar" required>
+          <input id="placeAddress" class="field" placeholder="Dirección o ubicación">
+          <textarea id="placeDescription" class="field wide" placeholder="¿Por qué queremos ir?"></textarea>
+          <select id="placePriority" class="field">
+            <option value="low">Prioridad baja</option>
+            <option value="medium" selected>Prioridad media</option>
+            <option value="high">Prioridad alta</option>
+          </select>
+          <input id="placeEagerness" class="field" type="number" min="0" max="100" value="50" placeholder="Ansias (0-100)">
+          <input id="placeImage" class="field wide" type="file" accept="image/*">
+        </div>
+        <button class="primary" type="submit">Guardar lugar</button>
+      </form>
+    </div>
+
+    <div id="placesList" class="grid"></div>
   </section>
 
-  <section id="mensajes" class="section hidden">
-   <div class="hero"><small>PEQUEÑAS PALABRAS</small><h1>Un mensajito para ti. ♡</h1><p>Palabras que queremos guardar, incluso cuando no estamos juntos.</p></div>
-   <h2 class="section-title">Nuestro buzón</h2>
-   <p class="subtitle">Notas, cartitas y pequeñas sorpresas.</p>
-   <div class="card form-card">
-    <h3>Dejar un mensajito</h3>
-    <form id="messageForm">
-     <div class="field"><label>Título (opcional)</label><input id="messageTitle" placeholder="Para ti..."></div>
-     <div class="field"><label>Tipo de mensaje</label><select id="messageType"><option value="note">Nota</option><option value="letter">Cartita</option><option value="surprise">Sorpresa</option></select></div>
-     <div class="field"><label>Mensaje</label><textarea id="messageContent" required placeholder="Quiero decirte algo..."></textarea></div>
-     <button class="btn" style="width:100%">Guardar mensajito ♡</button>
-    </form>
-   </div>
-   <div id="messageList" class="grid"></div>
+  <section id="messagesPage" class="hidden">
+    <h1 class="page-title">Mensajitos</h1>
+    <p class="page-description">Palabras, cartas y pequeñas sorpresas para descubrir.</p>
+
+    <div class="panel">
+      <h3>Escribir un mensajito</h3>
+      <form id="messageForm">
+        <input id="messageTitle" class="field" placeholder="Título" required>
+        <textarea id="messageContent" class="field" placeholder="Escribe aquí tu mensaje..." required></textarea>
+        <select id="messageType" class="field">
+          <option value="note">Nota</option>
+          <option value="letter">Cartita</option>
+          <option value="surprise">Sorpresa</option>
+        </select>
+        <button class="primary" type="submit">Guardar mensajito</button>
+      </form>
+    </div>
+
+    <div id="messagesList" class="grid"></div>
   </section>
- </main>
-</div>
-<div id="toast" class="toast hidden"></div>
+</main>
+</section>
+
+<div id="notice" class="hidden"></div>
 
 <script>
-const SUPABASE_URL="https://xfoaabagljfjxcpkeq.supabase.co";
-const SUPABASE_KEY="sb_publishable_zGzKedmO8kRxMNCzyyfH1Q_32WjH2rX";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const BUCKET="our-memories";
-let satisfaction=0;
-const $=id=>document.getElementById(id);
-const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* CONEXIÓN CON SUPABASE */
+const SUPABASE_URL = "https://xfoaabagljfjxcpkeq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_zGzKedmO8kRxMNCzyyfH1Q_32WjH2rX";
 
-function toast(t){const el=$("toast");el.textContent=t;el.classList.remove("hidden");setTimeout(()=>el.classList.add("hidden"),2800)}
-function openMenu(){$("sidebar").classList.add("open");$("overlay").classList.add("show")}
-function closeMenu(){$("sidebar").classList.remove("open");$("overlay").classList.remove("show")}
-$("openMenu").onclick=openMenu;$("closeMenu").onclick=closeMenu;$("overlay").onclick=closeMenu;
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const BUCKET = "our-memories";
 
-document.querySelectorAll(".side-link").forEach(b=>b.onclick=()=>{
- document.querySelectorAll(".section").forEach(s=>s.classList.add("hidden"));
- $(b.dataset.section).classList.remove("hidden");
- document.querySelectorAll(".side-link").forEach(x=>x.classList.remove("active"));
- b.classList.add("active");closeMenu();
- if(b.dataset.section==="recuerdos")loadMemories();
- if(b.dataset.section==="lugares")loadPlaces();
- if(b.dataset.section==="mensajes")loadMessages();
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+let satisfaction = {};
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function showNotice(message) {
+  const notice = $("notice");
+  notice.textContent = message;
+  notice.classList.remove("hidden");
+  setTimeout(() => notice.classList.add("hidden"), 3500);
+}
+
+function showLoginError(message) {
+  $("loginError").textContent = message;
+  $("loginError").classList.remove("hidden");
+}
+
+function friendlyAuthError(error) {
+  const messages = {
+    "Invalid login credentials": "El correo o la contraseña no son correctos.",
+    "Email not confirmed": "El correo todavía no está confirmado.",
+    "Invalid email": "El formato del correo no es válido.",
+    "Too many requests": "Demasiados intentos. Espera un momento."
+  };
+
+  return messages[error.message] || error.message || "No se pudo iniciar sesión.";
+}
+
+/* INICIO DE SESIÓN */
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = $("loginButton");
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  $("loginError").classList.add("hidden");
+  button.disabled = true;
+  button.textContent = "Comprobando...";
+
+  try {
+    const { data, error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    currentUser = data.user;
+    await enterApp();
+
+  } catch (error) {
+    console.error("Error de autenticación:", error);
+    showLoginError(friendlyAuthError(error));
+  } finally {
+    button.disabled = false;
+    button.textContent = "Entrar";
+  }
 });
 
-function updateHeart(){
- $("heartPercent").textContent=satisfaction+"%";
- $("heartFill").style.clipPath=`inset(${100-satisfaction}% 0 0 0)`;
-}
-$("heartButton").onclick=()=>{satisfaction=Math.min(100,satisfaction+5);updateHeart()};
-$("heartReset").onclick=()=>{satisfaction=0;updateHeart()};
-$("eagerness").oninput=e=>$("eagernessValue").textContent=e.target.value+"%";
+/* SESIÓN */
+async function enterApp() {
+  $("login").classList.add("hidden");
+  $("app").classList.remove("hidden");
 
-async function uploadFile(file){
- if(!file)return null;
- if(!file.type.startsWith("image/"))throw Error("Selecciona una imagen válida.");
- if(file.size>10*1024*1024)throw Error("La imagen supera los 10 MB.");
- const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"");
- const path=`${crypto.randomUUID()}.${ext}`;
- const {error}=await db.storage.from(BUCKET).upload(path,file);
- if(error)throw error;
- return path;
+  closeMenu();
+  await loadAll();
 }
-async function photoUrl(path){
- if(!path)return "";
- const {data,error}=await db.storage.from(BUCKET).createSignedUrl(path,3600);
- return error?"":data.signedUrl;
-}
-async function loadMemories(){
- const {data,error}=await db.from("memories").select("*").order("memory_date",{ascending:false});
- if(error){toast(error.message);return}
- const list=$("memoryList");list.innerHTML="";
- for(const m of data){
-  const {data:photos}=await db.from("photos").select("*").eq("memory_id",m.id);
-  const card=document.createElement("article");card.className="card";
-  let images="";
-  for(const p of photos||[]){const url=await photoUrl(p.storage_path);if(url)images+=`<img class="photo" src="${url}" alt="Fotografía del recuerdo">`}
-  card.innerHTML=`${images}<h3>${safe(m.title)}</h3><p class="muted">${safe(m.memory_date)}</p><p>${safe(m.description)}</p><div class="heart-wrap"><div style="font-size:70px;color:#c87989">♥</div><div class="percent">${m.satisfaction}%</div></div><button class="btn light small delete">Eliminar</button>`;
-  card.querySelector(".delete").onclick=async()=>{if(confirm("¿Eliminar este recuerdo?")){const {error}=await db.from("memories").delete().eq("id",m.id);if(error)toast(error.message);else loadMemories()}};
-  list.appendChild(card);
- }
-}
-$("memoryForm").onsubmit=async e=>{
- e.preventDefault();
- try{
-  const {data,error}=await db.from("memories").insert({title:$("memoryTitle").value,memory_date:$("memoryDate").value,description:$("memoryDescription").value,satisfaction}).select().single();
-  if(error)throw error;
-  for(const file of [...$("memoryFiles").files]){
-   const path=await uploadFile(file);
-   const {error:photoError}=await db.from("photos").insert({memory_id:data.id,storage_path:path});
-   if(photoError)throw photoError;
+
+async function checkSession() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    console.error(error);
+    return;
   }
-  e.target.reset();satisfaction=0;updateHeart();toast("Recuerdo guardado ♡");loadMemories();
- }catch(err){toast(err.message)}
-};
 
-async function loadPlaces(){
- const {data,error}=await db.from("places").select("*").order("created_at",{ascending:false});
- if(error){toast(error.message);return}
- const list=$("placeList");list.innerHTML="";
- for(const p of data){
-  const url=await photoUrl(p.image_path);
-  const card=document.createElement("article");card.className="card";
-  card.innerHTML=`${url?`<img class="photo" src="${url}" alt="">`:""}<h3>${safe(p.name)}</h3><p>${safe(p.description)}</p><p class="muted">${safe(p.address)}</p><span class="tag ${p.priority}">Prioridad: ${p.priority==="high"?"Alta":p.priority==="medium"?"Media":"Baja"}</span><p class="muted">Nivel de ansias: ${p.eagerness}%</p><div class="progress"><span style="width:${p.eagerness}%"></span></div><span class="tag">${p.status==="visited"?"Visitado":"Pendiente"}</span><div style="margin-top:14px;display:flex;gap:7px"><button class="btn light small visit">${p.status==="visited"?"Marcar pendiente":"Marcar visitado"}</button><button class="btn light small delete">Eliminar</button></div>`;
-  card.querySelector(".visit").onclick=async()=>{const status=p.status==="visited"?"pending":"visited";const {error}=await db.from("places").update({status,visited_date:status==="visited"?new Date().toISOString().slice(0,10):null}).eq("id",p.id);if(error)toast(error.message);else loadPlaces()};
-  card.querySelector(".delete").onclick=async()=>{if(confirm("¿Eliminar este lugar?")){const {error}=await db.from("places").delete().eq("id",p.id);if(error)toast(error.message);else loadPlaces()}};
-  list.appendChild(card);
- }
+  if (data.session) {
+    currentUser = data.session.user;
+    await enterApp();
+  }
 }
-$("placeForm").onsubmit=async e=>{
- e.preventDefault();
- try{
-  const path=await uploadFile($("placeImage").files[0]);
-  const {error}=await db.from("places").insert({name:$("placeName").value,description:$("placeDescription").value,address:$("placeAddress").value,image_path:path,priority:$("placePriority").value,eagerness:Number($("eagerness").value)});
-  if(error)throw error;
-  e.target.reset();$("eagernessValue").textContent="50%";toast("Lugar agregado ♡");loadPlaces();
- }catch(err){toast(err.message)}
-};
 
-async function loadMessages(){
- const {data,error}=await db.from("messages").select("*").order("created_at",{ascending:false});
- if(error){toast(error.message);return}
- const list=$("messageList");list.innerHTML="";
- for(const m of data){
-  const card=document.createElement("article");card.className="note";
-  const hidden=m.message_type==="surprise"&&!m.is_opened;
-  card.innerHTML=`<div class="muted">${m.message_type==="letter"?"♡ Cartita":m.message_type==="surprise"?"✉ Sorpresa":"♡ Nota"}</div><h3>${safe(m.title||"Un mensajito para ti")}</h3>${hidden?'<button class="btn reveal">Abrir sorpresa ♡</button>':`<p style="white-space:pre-wrap">${safe(m.content)}</p>`}<div style="display:flex;gap:8px;margin-top:15px"><button class="btn light small favorite">${m.is_favorite?"♥ Favorito":"♡ Favorito"}</button><button class="btn light small delete">Eliminar</button></div>`;
-  if(hidden)card.querySelector(".reveal").onclick=async()=>{const {error}=await db.from("messages").update({is_opened:true}).eq("id",m.id);if(error)toast(error.message);else loadMessages()};
-  card.querySelector(".favorite").onclick=async()=>{const {error}=await db.from("messages").update({is_favorite:!m.is_favorite}).eq("id",m.id);if(error)toast(error.message);else loadMessages()};
-  card.querySelector(".delete").onclick=async()=>{if(confirm("¿Eliminar este mensajito?")){const {error}=await db.from("messages").delete().eq("id",m.id);if(error)toast(error.message);else loadMessages()}};
-  list.appendChild(card);
- }
-}
-$("messageForm").onsubmit=async e=>{
- e.preventDefault();
- const {error}=await db.from("messages").insert({title:$("messageTitle").value,content:$("messageContent").value,message_type:$("messageType").value});
- if(error){toast(error.message);return}
- e.target.reset();toast("Mensajito guardado ♡");loadMessages();
-};
+$("logoutButton").addEventListener("click", async () => {
+  const { error } = await db.auth.signOut();
 
-async function loadSidebarPhoto(){
- const {data,error}=await db.from("settings").select("sidebar_photo_path").eq("id","main").maybeSingle();
- if(error||!data?.sidebar_photo_path)return;
- const url=await photoUrl(data.sidebar_photo_path);
- if(url){$("sidebarPhoto").src=url;$("sidebarPhoto").classList.remove("hidden")}
-}
-$("sidebarUpload").onchange=async e=>{
- try{
-  const path=await uploadFile(e.target.files[0]);if(!path)return;
-  const {error}=await db.from("settings").upsert({id:"main",sidebar_photo_path:path});
-  if(error)throw error;
-  await loadSidebarPhoto();toast("Fotografía actualizada ♡");
- }catch(err){toast(err.message)}
-};
+  if (error) {
+    showNotice(error.message);
+    return;
+  }
 
-async function showApp(){
- $("login").classList.add("hidden");$("app").classList.remove("hidden");
- await loadSidebarPhoto();await loadMemories();
-}
-$("loginForm").onsubmit=async e=>{
- e.preventDefault();$("loginError").textContent="Comprobando acceso...";
- const {error}=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value});
- if(error){$("loginError").textContent="No se pudo iniciar sesión. Comprueba tus datos.";return}
- await showApp();
-};
-$("logout").onclick=async()=>{await db.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden")};
+  currentUser = null;
+  $("app").classList.add("hidden");
+  $("login").classList.remove("hidden");
+  closeMenu();
+});
 
-async function init(){
- const {data}=await db.auth.getSession();
- if(data.session)await showApp();
+/* MENÚ LATERAL */
+function openMenu() {
+  $("sidebar").classList.add("open");
+  $("overlay").classList.remove("hidden");
 }
-init();
+
+function closeMenu() {
+  $("sidebar").classList.remove("open");
+  $("overlay").classList.add("hidden");
+}
+
+$("openMenu").addEventListener("click", openMenu);
+$("overlay").addEventListener("click", closeMenu);
+
+document.querySelectorAll(".side-link[data-page]").forEach(button => {
+  button.addEventListener("click", () => {
+    const page = button.dataset.page;
+
+    ["memories", "places", "messages"].forEach(name => {
+      $(name + "Page").classList.toggle("hidden", name !== page);
+    });
+
+    document.querySelectorAll(".side-link[data-page]").forEach(link => {
+      link.classList.toggle("active", link === button);
+    });
+
+    closeMenu();
+  });
+});
+
+/* ALMACENAMIENTO */
+async function uploadImage(file, folder) {
+  if (!file) return null;
+
+  if (!file.type.startsWith("image/")) {
+    throw new Error("El archivo seleccionado no es una imagen.");
+  }
+
+  if (file.size > 10 * 1024 * 1024) {
+    throw new Error("La imagen supera el límite de 10 MB.");
+  }
+
+  const extension = file.name.split(".").pop().toLowerCase();
+  const path = `${folder}/${crypto.randomUUID()}.${extension}`;
+
+  const { error } = await db.storage
+    .from(BUCKET)
+    .upload(path, file, { upsert:false });
+
+  if (error) throw error;
+
+  return path;
+}
+
+async function getImageUrl(path) {
+  if (!path) return "";
+
+  const { data, error } = await db.storage
+    .from(BUCKET)
+    .createSignedUrl(path, 3600);
+
+  if (error) {
+    console.error("Error al generar URL de imagen:", error);
+    return "";
+  }
+
+  return data.signedUrl;
+}
+
+async function deleteImage(path) {
+  if (!path) return;
+
+  const { error } = await db.storage
+    .from(BUCKET)
+    .remove([path]);
+
+  if (error) console.error(error);
+}
+
+/* RECUERDOS */
+$("memoryDate").value = new Date().toISOString().slice(0,10);
+
+$("memoryForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = event.submitter;
+  button.disabled = true;
+
+  let uploadedPaths = [];
+
+  try {
+    const title = $("memoryTitle").value.trim();
+    const description = $("memoryDescription").value.trim();
+    const date = $("memoryDate").value;
+    const files = Array.from($("memoryPhotos").files);
+
+    const { data: memory, error } = await db
+      .from("memories")
+      .insert({
+        title,
+        description,
+        memory_date:date,
+        satisfaction:0
+      })
+      .select()
+      .single();
+
+    if (error) throw error;
+
+    for (const file of files) {
+      const path = await uploadImage(file, "memories");
+      uploadedPaths.push(path);
+
+      const { error: photoError } = await db
+        .from("photos")
+        .insert({
+          memory_id:memory.id,
+          storage_path:path,
+          caption:""
+        });
+
+      if (photoError) throw photoError;
+    }
+
+    event.target.reset();
+    $("memoryDate").value = new Date().toISOString().slice(0,10);
+    await loadMemories();
+    showNotice("Recuerdo guardado.");
+
+  } catch (error) {
+    console.error(error);
+    showNotice("No se pudo guardar: " + error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+async function loadMemories() {
+  const container = $("memoriesList");
+  container.innerHTML = "";
+
+  const { data, error } = await db
+    .from("memories")
+    .select("*")
+    .order("memory_date", { ascending:false });
+
+  if (error) {
+    container.innerHTML = `<p class="empty">Error al cargar recuerdos: ${escapeHTML(error.message)}</p>`;
+    return;
+  }
+
+  if (!data.length) {
+    container.innerHTML = `<div class="empty">Todavía no hay recuerdos. ¡Guardemos el primero!</div>`;
+    return;
+  }
+
+  for (const memory of data) {
+    const { data: photos, error: photoError } = await db
+      .from("photos")
+      .select("*")
+      .eq("memory_id", memory.id);
+
+    if (photoError) console.error(photoError);
+
+    const firstPhoto = photos?.[0];
+    const image = firstPhoto ? await getImageUrl(firstPhoto.storage_path) : "";
+
+    const percent = Number(memory.satisfaction || 0);
+
+    const card = document.createElement("article");
+    card.className = "card";
+
+    card.innerHTML = `
+      ${image ? `<img src="${escapeHTML(image)}" alt="Fotografía del recuerdo">` : ""}
+      <div class="card-body">
+        <div class="small">${escapeHTML(memory.memory_date || "")}</div>
+        <h3>${escapeHTML(memory.title)}</h3>
+        <p>${escapeHTML(memory.description)}</p>
+        <div class="heart-wrap">
+          <button class="heart ${percent > 0 ? "filled" : ""}" data-heart="${memory.id}" aria-label="Aumentar satisfacción">♥</button>
+          <div style="flex:1">
+            <strong>${percent}%</strong>
+            <div class="progress"><div style="width:${percent}%"></div></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="secondary danger" data-delete-memory="${memory.id}">Eliminar recuerdo</button>
+        </div>
+      </div>
+    `;
+
+    container.appendChild(card);
+  }
+
+  container.querySelectorAll("[data-heart]").forEach(button => {
+    button.addEventListener("click", () => increaseHeart(button.dataset.heart));
+  });
+
+  container.querySelectorAll("[data-delete-memory]").forEach(button => {
+    button.addEventListener("click", () => deleteMemory(button.dataset.deleteMemory));
+  });
+}
+
+async function increaseHeart(id) {
+  const { data, error } = await db
+    .from("memories")
+    .select("satisfaction")
+    .eq("id", id)
+    .single();
+
+  if (error) {
+    showNotice(error.message);
+    return;
+  }
+
+  const next = Math.min(100, Number(data.satisfaction || 0) + 5);
+
+  const { error: updateError } = await db
+    .from("memories")
+    .update({ satisfaction:next })
+    .eq("id", id);
+
+  if (updateError) {
+    showNotice(updateError.message);
+    return;
+  }
+
+  await loadMemories();
+}
+
+async function deleteMemory(id) {
+  if (!confirm("¿Eliminar este recuerdo y sus fotografías?")) return;
+
+  const { data: photos, error: photoError } = await db
+    .from("photos")
+    .select("storage_path")
+    .eq("memory_id", id);
+
+  if (photoError) {
+    showNotice(photoError.message);
+    return;
+  }
+
+  const paths = (photos || []).map(photo => photo.storage_path).filter(Boolean);
+
+  if (paths.length) await deleteImage(paths);
+
+  const { error: deletePhotosError } = await db
+    .from("photos")
+    .delete()
+    .eq("memory_id", id);
+
+  if (deletePhotosError) {
+    showNotice(deletePhotosError.message);
+    return;
+  }
+
+  const { error } = await db.from("memories").delete().eq("id", id);
+
+  if (error) {
+    showNotice(error.message);
+    return;
+  }
+
+  await loadMemories();
+  showNotice("Recuerdo eliminado.");
+}
+
+/* LUGARES */
+$("placeForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = event.submitter;
+  button.disabled = true;
+
+  try {
+    const file = $("placeImage").files[0];
+    const path = await uploadImage(file, "places");
+
+    const { error } = await db.from("places").insert({
+      name:$("placeName").value.trim(),
+      address:$("placeAddress").value.trim(),
+      description:$("placeDescription").value.trim(),
+      priority:$("placePriority").value,
+      eagerness:Number($("placeEagerness").value),
+      status:"pending",
+      image_path:path
+    });
+
+    if (error) {
+      if (path) await deleteImage(path);
+      throw error;
+    }
+
+    event.target.reset();
+    $("placeEagerness").value = 50;
+
+    await loadPlaces();
+    showNotice("Lugar guardado.");
+
+  } catch (error) {
+    console.error(error);
+    showNotice("No se pudo guardar: " + error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+async function loadPlaces() {
+  const container = $("placesList");
+  container.innerHTML = "";
+
+  const { data, error } = await db
+    .from("places")
+    .select("*")
+    .order("created_at", { ascending:false });
+
+  if (error) {
+    container.innerHTML = `<p class="empty">Error: ${escapeHTML(error.message)}</p>`;
+    return;
+  }
+
+  if (!data.length) {
+    container.innerHTML = `<div class="empty">Todavía no tenemos lugares pendientes.</div>`;
+    return;
+  }
+
+  for (const place of data) {
+    const image = await getImageUrl(place.image_path);
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const priority = {
+      low:"Baja",
+      medium:"Media",
+      high:"Alta"
+    }[place.priority] || place.priority;
+
+    card.innerHTML = `
+      ${image ? `<img src="${escapeHTML(image)}" alt="Lugar por visitar">` : ""}
+      <div class="card-body">
+        <h3>${escapeHTML(place.name)}</h3>
+        <p>${escapeHTML(place.description)}</p>
+        <p><strong>Ubicación:</strong> ${escapeHTML(place.address)}</p>
+        <p><strong>Prioridad:</strong> ${escapeHTML(priority)}</p>
+        <p><strong>Ansias:</strong> ${Number(place.eagerness || 0)}%</p>
+        <div class="progress"><div style="width:${Number(place.eagerness || 0)}%"></div></div>
+        <p><strong>Estado:</strong> ${place.status === "visited" ? "Visitado" : "Pendiente"}</p>
+        <div class="actions">
+          <button class="secondary" data-toggle-place="${place.id}" data-status="${place.status}">
+            ${place.status === "visited" ? "Marcar pendiente" : "Marcar visitado"}
+          </button>
+          <button class="secondary danger" data-delete-place="${place.id}">Eliminar</button>
+        </div>
+      </div>
+    `;
+
+    container.appendChild(card);
+  }
+
+  container.querySelectorAll("[data-toggle-place]").forEach(button => {
+    button.addEventListener("click", () => {
+      togglePlace(button.dataset.togglePlace, button.dataset.status);
+    });
+  });
+
+  container.querySelectorAll("[data-delete-place]").forEach(button => {
+    button.addEventListener("click", () => deletePlace(button.dataset.deletePlace));
+  });
+}
+
+async function togglePlace(id, status) {
+  const next = status === "visited" ? "pending" : "visited";
+
+  const { error } = await db.from("places")
+    .update({ status:next })
+    .eq("id", id);
+
+  if (error) {
+    showNotice(error.message);
+    return;
+  }
+
+  await loadPlaces();
+}
+
+async function deletePlace(id) {
+  if (!confirm("¿Eliminar este lugar?")) return;
+
+  const { data: place, error: readError } = await db
+    .from("places")
+    .select("image_path")
+    .eq("id", id)
+    .single();
+
+  if (readError) {
+    showNotice(readError.message);
+    return;
+  }
+
+  if (place.image_path) await deleteImage(place.image_path);
+
+  const { error } = await db.from("places").delete().eq("id", id);
+
+  if (error) {
+    showNotice(error.message);
+    return;
+  }
+
+  await loadPlaces();
+  showNotice("Lugar eliminado.");
+}
+
+/* MENSAJITOS */
+$("messageForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = event.submitter;
+  button.disabled = true;
+
+  try {
+    const { error } = await db.from("messages").insert({
+      title:$("messageTitle").value.trim(),
+      content:$("messageContent").value.trim(),
+      message_type:$("messageType").value,
+      is_favorite:false,
+      is_opened:$("messageType").value !== "surprise"
+    });
+
+    if (error) throw error;
+
+    event.target.reset();
+    await loadMessages();
+    showNotice("Mensajito guardado.");
+
+  } catch (error) {
+    console.error(error);
+    showNotice("No se pudo guardar: " + error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+async function loadMessages() {
+  const container = $("messagesList");
+  container.innerHTML = "";
+
+  const { data, error } = await db
+    .from("messages")
+    .select("*")
+    .order("created_at", { ascending:false });
+
+  if (error) {
+    container.innerHTML = `<p class="empty">Error: ${escapeHTML(error.message)}</p>`;
+    return;
+  }
+
+  if (!data.length) {
+    container.innerHTML = `<div class="empty">Todavía no hay mensajitos.</div>`;
+    return;
+  }
+
+  for (const message of data) {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const type = {
+      note:"Nota",
+      letter:"Cartita",
+      surprise:"Sorpresa"
+    }[message.message_type] || "Mensaje";
+
+    card.innerHTML = `
+      <div class="card-body">
+        <div class="small">${type}</div>
+        ${message.message_type === "surprise" && !message.is_opened ? `
+          <div class="envelope">
+            <button data-open-message="${message.id}" aria-label="Abrir sorpresa">✉</button>
+            <p>Hay una sorpresa esperando...</p>
+          </div>
+        ` : `
+          <h3>${escapeHTML(message.title)}</h3>
+          <p>${escapeHTML(message.content)}</p>
+        `}
+        <div class="actions">
+          <button class="secondary" data-favorite-message="${message.id}">
+            ${message.is_favorite ? "♥ Favorito" : "♡ Marcar favorito"}
+          </button>
+          <button class="secondary danger" data-delete-message="${message.id}">Eliminar</button>
+        </div>
+      </div>
+    `;
+
+    container.appendChild(card);
+  }
+
+  container.querySelectorAll("[data-open-message]").forEach(button => {
+    button.addEventListener("click", () => openMessage(button.dataset.openMessage));
+  });
+
+  container.querySelectorAll("[data-favorite-message]").forEach(button => {
+    button.addEventListener("click", () => toggleFavorite(button.dataset.favoriteMessage));
+  });
+
+  container.querySelectorAll("[data-delete-message]").forEach(button => {
+    button.addEventListener("click", () => deleteMessage(button.dataset.deleteMessage));
+  });
+}
+
+async function openMessage(id) {
+  const { error } = await db.from("messages")
+    .update({ is_opened:true })
+    .eq("id", id);
+
+  if (error) {
+    showNotice(error.message);
+    return;
+  }
+
+  await loadMessages();
+}
+
+async function toggleFavorite(id) {
+  const { data, error } = await db.from("messages")
+    .select("is_favorite")
+    .eq("id", id)
+    .single();
+
+  if (error) {
+    showNotice(error.message);
+    return;
+  }
+
+  const { error: updateError } = await db.from("messages")
+    .update({ is_favorite:!data.is_favorite })
+    .eq("id", id);
+
+  if (updateError) {
+    showNotice(updateError.message);
+    return;
+  }
+
+  await loadMessages();
+}
+
+async function deleteMessage(id) {
+  if (!confirm("¿Eliminar este mensajito?")) return;
+
+  const { error } = await db.from("messages").delete().eq("id", id);
+
+  if (error) {
+    showNotice(error.message);
+    return;
+  }
+
+  await loadMessages();
+  showNotice("Mensajito eliminado.");
+}
+
+/* FOTO DEL MENÚ */
+async function loadSidebarPhoto() {
+  const { data, error } = await db
+    .from("settings")
+    .select("sidebar_photo_path")
+    .eq("id", "main")
+    .maybeSingle();
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  const photo = $("sidebarPhoto");
+
+  if (data?.sidebar_photo_path) {
+    const url = await getImageUrl(data.sidebar_photo_path);
+
+    if (url) {
+      photo.src = url;
+      photo.classList.remove("hidden");
+    }
+  } else {
+    photo.classList.add("hidden");
+  }
+}
+
+$("sidebarPhotoInput").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  try {
+    const { data: oldSettings } = await db
+      .from("settings")
+      .select("sidebar_photo_path")
+      .eq("id", "main")
+      .maybeSingle();
+
+    const path = await uploadImage(file, "sidebar");
+
+    const { error } = await db.from("settings").upsert({
+      id:"main",
+      sidebar_photo_path:path
+    });
+
+    if (error) {
+      await deleteImage(path);
+      throw error;
+    }
+
+    if (oldSettings?.sidebar_photo_path) {
+      await deleteImage(oldSettings.sidebar_photo_path);
+    }
+
+    await loadSidebarPhoto();
+    showNotice("Fotografía actualizada.");
+
+  } catch (error) {
+    console.error(error);
+    showNotice("No se pudo guardar la fotografía: " + error.message);
+  }
+
+  event.target.value = "";
+});
+
+/* CARGA GENERAL */
+async function loadAll() {
+  await Promise.all([
+    loadMemories(),
+    loadPlaces(),
+    loadMessages(),
+    loadSidebarPhoto()
+  ]);
+}
+
+/* ESCUCHAR CAMBIOS DE SESIÓN */
+db.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_OUT") {
+    currentUser = null;
+  }
+
+  if (event === "SIGNED_IN" && session) {
+    currentUser = session.user;
+  }
+});
+
+checkSession();
 </script>
 </body>
 </html>
